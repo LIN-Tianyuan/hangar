@@ -1,2 +1,4 @@
-# hangar
-Hanger is a backend system designed for aircraft maintenance companies.
+# Hangar
+
+A back-end system for aircraft maintenance companies.
+
