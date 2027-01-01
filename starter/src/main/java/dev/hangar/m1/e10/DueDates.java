@@ -17,19 +17,16 @@ public final class DueDates {
 
     /** The task is due this many days after it was performed. */
     public static Instant nextDue(Instant performedAt, int intervalDays) {
-        // TODO exercise 10
-        throw new UnsupportedOperationException("TODO");
+        return performedAt.plus(Duration.ofDays(intervalDays));
     }
 
     /** Overdue means "now" is strictly after the due date. Read "now" from the clock, never Instant.now(). */
     public static boolean isOverdue(Instant due, Clock clock) {
-        // TODO exercise 10
-        throw new UnsupportedOperationException("TODO");
+        return clock.instant().isAfter(due);
     }
 
     /** Paris local time, "dd/MM/yyyy HH:mm". Summer time must be handled. */
     public static String formatParis(Instant instant) {
-        // TODO exercise 10
-        throw new UnsupportedOperationException("TODO");
+        return FR.format(instant.atZone(PARIS));
     }
 }

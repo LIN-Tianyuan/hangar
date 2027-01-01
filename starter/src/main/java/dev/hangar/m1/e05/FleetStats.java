@@ -13,13 +13,16 @@ public final class FleetStats {
 
     /** How many aircraft of each type: {A320=2, B737=1}. */
     public static Map<String, Long> countByType(List<Aircraft> fleet) {
-        // TODO exercise 5
-        throw new UnsupportedOperationException("TODO");
+        return fleet.stream()
+                .collect(Collectors.groupingBy(Aircraft::type, Collectors.counting()));
     }
 
     /** Registrations of the given type, sorted alphabetically. */
     public static List<String> registrationsOfType(List<Aircraft> fleet, String type) {
-        // TODO exercise 5
-        throw new UnsupportedOperationException("TODO");
+        return fleet.stream()
+                .filter(a -> a.type().equals(type))
+                .map(Aircraft::registration)
+                .sorted()
+                .toList();
     }
 }

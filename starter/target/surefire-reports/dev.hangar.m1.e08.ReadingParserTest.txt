@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: dev.hangar.m1.e08.ReadingParserTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in dev.hangar.m1.e08.ReadingParserTest

@@ -13,13 +13,16 @@ public final class FleetLookup {
 
     /** The aircraft with this registration. The search ignores case and surrounding spaces. */
     public static Optional<Aircraft> findByRegistration(List<Aircraft> fleet, String raw) {
-        // TODO exercise 6
-        throw new UnsupportedOperationException("TODO");
+        String wanted = Registrations.normalize(raw);
+        return fleet.stream()
+                .filter(a -> a.registration().equals(wanted))
+                .findFirst();
     }
 
     /** The type of the aircraft with this registration, or "UNKNOWN". */
     public static String typeOf(List<Aircraft> fleet, String raw) {
-        // TODO exercise 6
-        throw new UnsupportedOperationException("TODO");
+        return findByRegistration(fleet, raw)
+                .map(Aircraft::type)
+                .orElse("UNKNOWN");
     }
 }

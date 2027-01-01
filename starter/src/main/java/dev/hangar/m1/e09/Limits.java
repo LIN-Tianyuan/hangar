@@ -14,25 +14,25 @@ public final class Limits {
 
     /** N.m -> lbf.ft, 2 decimals, HALF_UP. 27 -> 19.91 */
     public static BigDecimal nmToLbfFt(BigDecimal nm) {
-        // TODO exercise 9
-        throw new UnsupportedOperationException("TODO");
+        return nm.multiply(LBF_FT_PER_NM).setScale(2, RoundingMode.HALF_UP);
     }
 
     /** bar -> psi, 2 decimals, HALF_UP. 14.1 -> 204.50 */
     public static BigDecimal barToPsi(BigDecimal bar) {
-        // TODO exercise 9
-        throw new UnsupportedOperationException("TODO");
+        return bar.multiply(PSI_PER_BAR).setScale(2, RoundingMode.HALF_UP);
     }
 
     /** min <= value <= max. "25.0" counts as equal to "25". */
     public static boolean withinLimits(BigDecimal value, BigDecimal min, BigDecimal max) {
-        // TODO exercise 9
-        throw new UnsupportedOperationException("TODO");
+        return value.compareTo(min) >= 0 && value.compareTo(max) <= 0;
     }
 
     /** Average of the values, 2 decimals, HALF_UP. Throws IllegalArgumentException if there are none. */
     public static BigDecimal average(java.util.List<BigDecimal> values) {
-        // TODO exercise 9
-        throw new UnsupportedOperationException("TODO");
+        if (values.isEmpty()) {
+            throw new IllegalArgumentException("no values");
+        }
+        BigDecimal sum = values.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+        return sum.divide(BigDecimal.valueOf(values.size()), 2, RoundingMode.HALF_UP);
     }
 }

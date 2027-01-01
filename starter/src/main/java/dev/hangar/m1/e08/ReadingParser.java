@@ -21,8 +21,35 @@ public final class ReadingParser {
     }
 
     public static Reading parse(String input) {
-        // TODO exercise 8
-        throw new UnsupportedOperationException("TODO");
+        if (input == null || input.isBlank()) {
+            throw new InvalidReadingException(String.valueOf(input), "empty input");
+        }
+        String text = input.strip();
+
+        if (text.equalsIgnoreCase("OK")) {
+            return new Reading.Visual(true, "");
+        }
+        if (text.toUpperCase().startsWith("NOK:")) {
+            return new Reading.Visual(false, text.substring(4).strip());
+        }
+
+        String[] parts = text.split("\\s+");
+        if (parts.length != 2) {
+            throw new InvalidReadingException(input, "expected '<number> <unit>'");
+        }
+        BigDecimal value = number(input, parts[0]);
+        return switch (parts[1].toLowerCase()) {
+            case "n.m" -> new Reading.Torque(value);
+            case "bar" -> new Reading.Pressure(value);
+            default -> throw new InvalidReadingException(input, "unknown unit '" + parts[1] + "'");
+        };
     }
 
+    private static BigDecimal number(String input, String text) {
+        try {
+            return new BigDecimal(text.replace(',', '.'));
+        } catch (NumberFormatException e) {
+            throw new InvalidReadingException(input, "not a number", e);
+        }
+    }
 }
